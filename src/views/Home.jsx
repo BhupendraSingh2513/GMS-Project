@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Dumbbell, Users, Calendar, ShoppingBag, Mail, Phone, MapPin, X, Zap, TrendingUp, BarChart3, Headphones } from 'lucide-react';
+import { Dumbbell, Users, Calendar, ShoppingBag, Mail, Phone, MapPin, X, Zap, TrendingUp, BarChart3, Headphones, Menu, Eye } from 'lucide-react';
 import { motion } from 'framer-motion';
 import emailjs from '@emailjs/browser';
 import Sidebar from '../components/layout/Sidebar';
 
 const Home = () => {
   const [showDemo, setShowDemo] = useState(false);
+  const [showMobileMenu, setShowMobileMenu] = useState(false);
   const [formData, setFormData] = useState({
     user_name: '',
     user_email: '',
@@ -20,6 +21,20 @@ const Home = () => {
   useEffect(() => {
     emailjs.init('_VkauSoEGbRlwu8Hr');
   }, []);
+
+  // Close mobile menu when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (showMobileMenu && !event.target.closest('.mobile-menu')) {
+        setShowMobileMenu(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [showMobileMenu]);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -82,6 +97,8 @@ const Home = () => {
               <Dumbbell className="h-8 w-8 text-teal-500" />
               <span className="text-xl font-bold text-teal-900">GSM</span>
             </div>
+            
+            {/* Desktop Navigation */}
             <div className="hidden md:flex space-x-8">
               <button onClick={() => scrollToSection('home')} className="text-teal-800 hover:text-teal-600 transition">Home</button>
               <button onClick={() => scrollToSection('services')} className="text-teal-800 hover:text-teal-600 transition">Features</button>
@@ -89,24 +106,87 @@ const Home = () => {
               <button onClick={() => scrollToSection('contact')} className="text-teal-800 hover:text-teal-600 transition">Contact</button>
               <button onClick={() => scrollToSection('whyus')} className="text-teal-800 hover:text-teal-600 transition">Why Choose Us</button>
             </div>
-            <div className="flex space-x-2">
+            
+            {/* Mobile Navigation */}
+            <div className="md:hidden flex items-center gap-2">
+              <button 
+                onClick={() => setShowDemo(true)}
+                className="bg-teal-500 text-white px-3 py-2 rounded-lg text-sm font-semibold hover:bg-teal-600 transition-colors flex items-center gap-2 shadow-lg"
+              >
+                <Eye size={16} /> Demo
+              </button>
+              
+              <button 
+                onClick={() => setShowMobileMenu(!showMobileMenu)}
+                className="mobile-menu p-2 rounded-lg hover:bg-white/20 transition-colors"
+              >
+                <Menu size={20} className="text-white" />
+              </button>
+            </div>
+            
+            {/* Desktop Login Button */}
+            <div className="hidden md:flex space-x-2">
               <Link to="/login" className="bg-gradient-to-r from-teal-600 to-teal-500 text-white px-4 py-2 rounded-lg font-semibold hover:from-teal-100 hover:to-teal-200 hover:text-teal-600 shadow">
                 Login
               </Link>
-              {/* <Link to="/dashboard" className="bg-teal-100 text-teal-900 px-4 py-2 rounded-lg font-semibold hover:bg-teal-200 border border-teal-200 shadow">
-                Dashboard
-              </Link> */}
             </div>
           </div>
         </div>
       </nav>
+
+      {/* Mobile Menu */}
+      {showMobileMenu && (
+        <div className="mobile-menu fixed top-16 left-0 right-0 bg-white shadow-lg z-40 md:hidden">
+          <div className="px-4 py-2 space-y-1">
+            <button 
+              onClick={() => { scrollToSection('home'); setShowMobileMenu(false); }} 
+              className="block w-full text-left px-4 py-2 text-teal-800 hover:bg-teal-50 rounded-lg transition-colors"
+            >
+              Home
+            </button>
+            <button 
+              onClick={() => { scrollToSection('services'); setShowMobileMenu(false); }} 
+              className="block w-full text-left px-4 py-2 text-teal-800 hover:bg-teal-50 rounded-lg transition-colors"
+            >
+              Features
+            </button>
+            <button 
+              onClick={() => { scrollToSection('about'); setShowMobileMenu(false); }} 
+              className="block w-full text-left px-4 py-2 text-teal-800 hover:bg-teal-50 rounded-lg transition-colors"
+            >
+              About
+            </button>
+            <button 
+              onClick={() => { scrollToSection('contact'); setShowMobileMenu(false); }} 
+              className="block w-full text-left px-4 py-2 text-teal-800 hover:bg-teal-50 rounded-lg transition-colors"
+            >
+              Contact
+            </button>
+            <button 
+              onClick={() => { scrollToSection('whyus'); setShowMobileMenu(false); }} 
+              className="block w-full text-left px-4 py-2 text-teal-800 hover:bg-teal-50 rounded-lg transition-colors"
+            >
+              Why Choose Us
+            </button>
+            <div className="border-t border-teal-200 pt-2 mt-2">
+              <Link 
+                to="/login" 
+                className="block w-full text-center bg-teal-500 text-white px-4 py-2 rounded-lg font-semibold hover:bg-teal-600 transition-colors"
+                onClick={() => setShowMobileMenu(false)}
+              >
+                Login
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Hero Section */}
       <section id="home" className="pt-20 min-h-[80vh] flex items-center justify-center bg-gradient-to-r from-teal-300 via-teal-400 to-teal-400 text-white relative">
         <div className="absolute inset-0 opacity-30 bg-[url('https://images.unsplash.com/photo-1556817411-31ae72fa3ea0?auto=format&fit=crop&w=1200&q=80')] bg-cover bg-center" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">
           <motion.h1
-            className="text-5xl md:text-6xl font-extrabold mb-6 drop-shadow"
+            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 drop-shadow"
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
@@ -114,7 +194,7 @@ const Home = () => {
             Next-level Gym Management
           </motion.h1>
           <motion.p
-            className="text-2xl md:text-3xl mb-8 max-w-3xl mx-auto text-white/90 font-medium drop-shadow"
+            className="text-lg sm:text-xl md:text-2xl lg:text-3xl mb-8 max-w-3xl mx-auto text-white/90 font-medium drop-shadow px-4"
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
@@ -122,15 +202,15 @@ const Home = () => {
             Smart, simple, and fully integrated software for fitness clubs and studios. Empower success for your members, trainers, and business.
           </motion.p>
           <motion.div
-            className="space-x-4"
+            className="flex flex-col sm:flex-row gap-4 justify-center items-center px-4"
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
           >
-            <button onClick={() => setShowDemo(true)} className="bg-white text-teal-700 px-8 py-3 rounded-lg font-bold shadow-lg hover:bg-teal-100 transition">
+            <button onClick={() => setShowDemo(true)} className="w-full sm:w-auto bg-white text-teal-700 px-6 sm:px-8 py-3 rounded-lg font-bold shadow-lg hover:bg-teal-100 transition">
               Get Started Free
             </button>
-            <button onClick={() => scrollToSection('whyus')} className="border-2 border-white text-white px-8 py-3 rounded-lg font-bold hover:bg-white hover:text-teal-600 transition">
+            <button onClick={() => scrollToSection('whyus')} className="w-full sm:w-auto border-2 border-white text-white px-6 sm:px-8 py-3 rounded-lg font-bold hover:bg-white hover:text-teal-600 transition">
               Why Choose GSM?
             </button>
           </motion.div>

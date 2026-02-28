@@ -30,15 +30,20 @@ const Dashboard = () => {
   return (
     <div>
          <Layout>
-             <section className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+             <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
             {stats.map((s) => (
-              <motion.div key={s.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="p-4 rounded-2xl bg-teal-50 shadow-sm flex items-center justify-between">
-                <div>
-                  <div className="text-xs text-teal-900">{s.title}</div>
-                  <div className="text-xl font-bold mt-1">{s.value}</div>
+              <motion.div 
+                key={s.id} 
+                initial={{ opacity: 0, y: 8 }} 
+                animate={{ opacity: 1, y: 0 }} 
+                className="p-4 rounded-2xl bg-teal-50 shadow-sm flex items-center justify-between hover:shadow-md transition-shadow duration-200"
+              >
+                <div className="flex-1">
+                  <div className="text-xs text-teal-900 mb-1">{s.title}</div>
+                  <div className="text-lg sm:text-xl font-bold text-teal-800">{s.value}</div>
                 </div>
-                <div className="w-12 h-12 rounded-xl bg-teal-200 flex items-center justify-center">
-                  <s.icon size={20} />
+                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-teal-200 flex items-center justify-center flex-shrink-0">
+                  <s.icon size={18} className="sm:w-5 sm:h-5" />
                 </div>
               </motion.div>
             ))}
@@ -48,12 +53,12 @@ const Dashboard = () => {
             {/* Sales Chart + Orders List */}
             <div className="lg:col-span-2 bg-teal-50 p-4 rounded-2xl shadow-sm">
               <div className="flex items-center justify-between mb-4">
-                <h3 className="font-semibold">Sales Overview</h3>
+                <h3 className="font-semibold text-teal-800">Sales Overview</h3>
                 <div className="text-xs text-slate-500">Last 30 days</div>
               </div>
 
               {/* Simple SVG chart (sparkline + bars) */}
-              <div className="w-full h-40 mb-4">
+              <div className="w-full h-32 sm:h-40 mb-4">
                 <svg className="w-full h-full" viewBox="0 0 600 160" preserveAspectRatio="none">
                   <polyline fill="none" stroke="#0ea5e9" strokeWidth="3" points="0,120 80,100 160,80 240,95 320,60 400,72 480,40 560,55 600,30" />
                 </svg>
@@ -97,7 +102,7 @@ const Dashboard = () => {
 
             {/* Quick Actions */}
             <div className="bg-teal-50 p-4 rounded-2xl shadow-sm">
-              <h3 className="font-semibold mb-3">Quick Actions</h3>
+              <h3 className="font-semibold mb-3 text-teal-800">Quick Actions</h3>
               <div className="grid grid-cols-1 gap-3">
                 <button className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-50">
                   <div className="flex items-center gap-3">
@@ -138,11 +143,38 @@ const Dashboard = () => {
           {/* Orders Table */}
           <section className="mt-6 bg-teal-50 p-4 rounded-2xl shadow-sm">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="font-semibold">All Orders</h3>
-              <div className="text-sm text-slate-500">Showing latest 50 orders</div>
+              <h3 className="font-semibold text-teal-800">All Orders</h3>
+              <div className="text-sm text-slate-500 hidden sm:block">Showing latest 50 orders</div>
             </div>
 
-            <div className="overflow-x-auto">
+            {/* Mobile Cards View */}
+            <div className="block sm:hidden space-y-3">
+              {orders.map(o => (
+                <div key={o.id} className="bg-white p-4 rounded-lg shadow-sm border border-teal-100">
+                  <div className="flex justify-between items-start mb-2">
+                    <div>
+                      <div className="font-semibold text-sm">Order #{o.id}</div>
+                      <div className="text-xs text-slate-500">{o.customer}</div>
+                    </div>
+                    <div className="text-right">
+                      <div className="font-semibold text-teal-800">₹{o.amount}</div>
+                      <div className={`text-xs ${o.status === 'Delivered' ? 'text-green-600' : o.status === 'Returned' ? 'text-red-600' : 'text-amber-600'}`}>
+                        {o.status}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="flex justify-between items-center text-xs text-slate-500">
+                    <span>{o.date}</span>
+                    <button className="text-sm px-3 py-1 rounded-md bg-teal-100 hover:bg-teal-200 text-teal-800">
+                      View
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop Table View */}
+            <div className="hidden sm:block overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead className="text-xs text-slate-500 border-b">
                   <tr>

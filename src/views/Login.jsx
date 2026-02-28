@@ -53,28 +53,32 @@ const Login = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-teal-200 via-teal-200 to-teal-100 flex flex-col relative">
       {/* Header */}
-      <header className="absolute top-0 left-0 right-0 z-10 flex  items-center p-4">
-        <div className="text-3xl font-extrabold text-white drop-shadow-lg">GMS</div>
-        <button
-          onClick={() => setShowDemo(true)}
-          className="bg-teal-500 justify-end text-white px-4 py-2 rounded-lg hover:bg-teal-200  hover:text-teal-800 transition-colors flex items-center gap-2 shadow-lg justify-self-end ml-auto mr-4"
-        >
-          <Eye size={20} /> View Demo
-        </button>
-
-        <button 
+      <header className="absolute top-0 left-0 right-0 z-10 flex items-center justify-between p-4">
+        <div className="text-2xl sm:text-3xl font-extrabold text-white drop-shadow-lg">GMS</div>
         
-          onClick={() => navigate('/')}
-          className="bg-teal-500 text-white px-4 py-2 rounded-lg hover:bg-teal-200  hover:text-teal-800 transition-colors flex items-center gap-2 shadow-lg"
-        >
-          <Home size={20} /> Home
+        <div className="flex items-center gap-2 sm:gap-4">
+          <button
+            onClick={() => setShowDemo(true)}
+            className="bg-teal-500 text-white px-3 sm:px-4 py-2 rounded-lg hover:bg-teal-600 transition-colors flex items-center gap-2 shadow-lg text-sm sm:text-base"
+          >
+            <Eye size={16} className="sm:w-5 sm:h-5" /> 
+            <span className="hidden sm:inline">View Demo</span>
+            <span className="sm:hidden">Demo</span>
+          </button>
 
-        </button>
+          <button 
+            onClick={() => navigate('/')}
+            className="bg-teal-500 text-white px-3 sm:px-4 py-2 rounded-lg hover:bg-teal-600 transition-colors flex items-center gap-2 shadow-lg text-sm sm:text-base"
+          >
+            <Home size={16} className="sm:w-5 sm:h-5" /> 
+            <span className="hidden sm:inline">Home</span>
+          </button>
+        </div>
       </header>
 
       {/* Centered Login Form */}
-      <div className="flex-1 flex items-center justify-center px-4">
-        <div className="max-w-md w-full bg-teal-50 rounded-2xl shadow-2xl p-8 animate-fade-in">
+      <div className="flex-1 flex items-center justify-center px-4 py-8">
+        <div className="max-w-md w-full bg-teal-50 rounded-2xl shadow-2xl p-6 sm:p-8 animate-fade-in">
           {/* Form Header */}
           <div className="text-center mb-8">
             <div className="flex justify-center mb-4">

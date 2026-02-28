@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Menu, LogOut, LayoutDashboardIcon, Dumbbell, Laptop2 } from "lucide-react";
+import { Menu, LogOut, LayoutDashboardIcon, Dumbbell, Laptop2, X } from "lucide-react";
 import { MdGroup, MdNotificationAdd, MdOutlineSecurity, MdSupportAgent } from 'react-icons/md';
 import { TfiWallet } from 'react-icons/tfi';
 import { BsClockHistory, BsFillBox2HeartFill } from 'react-icons/bs';
@@ -14,7 +14,7 @@ import { SlSettings } from 'react-icons/sl';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 
-const Sidebar = ({ demo = false }) => {
+const Sidebar = ({ demo = false, onClose }) => {
   const navigate = useNavigate();
   const { logout } = useAuth();
   const [sidebarOpen, setSidebarOpen] = useState(true);
@@ -43,7 +43,17 @@ const Sidebar = ({ demo = false }) => {
               <h1 className="font-extrabold text-xl text-teal-600 select-none">Admin <span className='text-teal-900'>Panel</span></h1>
             )}
           </div>
-          {sidebarOpen && <div className="text-xs text-teal-500 select-none">v1.0</div>}
+          <div className="flex items-center gap-2">
+            {sidebarOpen && <div className="text-xs text-teal-500 select-none">v1.0</div>}
+            {/* Mobile close button */}
+            <button
+              onClick={onClose}
+              className="lg:hidden p-1 rounded-md hover:bg-teal-200 transition-colors duration-200"
+              aria-label="Close sidebar"
+            >
+              <X size={16} className="text-teal-900" />
+            </button>
+          </div>
         </div>
 
         <nav className="p-3 mt-4 flex-1 overflow-y-auto">
